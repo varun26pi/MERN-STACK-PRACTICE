@@ -1,0 +1,31 @@
+function addStudent(){
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let course = document.getElementById("course").value;
+
+    if(name === "" || age === "" || course === ""){
+        alert("Please fill all the fields");
+        return;
+    }
+let card = document.createElement("div");
+card.classList.add("student-card");
+card.innerHTML =
+`<h3>${name}</h3>
+<p>Age:${age}</p>
+<p>Course:${course}</p>
+<button class = "delete-btn" onclick="deleteStudent(this)">Delete</button>`;
+
+//delete button
+let deleteBtn = card.querySelector(".delete-btn");
+deleteBtn.onclick = function(){
+    card.remove();
+}
+//add page
+document.getElementById("studentList").appendChild(card);
+
+//clear fields
+document.getElementById("name").value = "";
+document.getElementById("age").value = "";
+document.getElementById("course").value = "";
+
+}
